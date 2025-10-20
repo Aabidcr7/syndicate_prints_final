@@ -23,6 +23,8 @@ import {
   Settings,
   HelpCircle,
   ChevronDown,
+  Newspaper,
+  ExternalLink,
 } from "lucide-react";
 import {
   useScrollAnimation,
@@ -47,6 +49,7 @@ const Home = () => {
   const testimonialsSection = useScrollAnimation({ threshold: 0.2 });
   const processSection = useScrollAnimation({ threshold: 0.2 });
   const technologySection = useScrollAnimation({ threshold: 0.2 });
+  const printweekSection = useScrollAnimation({ threshold: 0.2 });
   const faqSection = useScrollAnimation({ threshold: 0.2 });
 
   // Group animations for cards
@@ -816,10 +819,183 @@ const Home = () => {
           </div>
         </section>
 
+        {/* Printweek News Section */}
+        <section
+          ref={printweekSection.elementRef}
+          className="py-16 lg:py-24 bg-secondary"
+        >
+          <div className="container mx-auto px-4">
+            <div
+              className={`text-center mb-12 transition-all duration-800 ${
+                printweekSection.isVisible
+                  ? "animate-fade-in-up"
+                  : "opacity-0 translate-y-8"
+              }`}
+            >
+              <div className="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-sm border border-accent/30 rounded-full px-4 py-2 mb-6">
+                <Newspaper className="w-4 h-4 text-accent" />
+                <span className="text-sm font-medium text-accent">
+                  Featured in PrintWeek
+                </span>
+              </div>
+              <h2 className="text-3xl lg:text-5xl font-bold mb-4">
+                Chennai's Syndicate Paper buys Canon
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                Chennai-based Syndicate Paper Converter has recently invested in a Canon ImagePress C9010VP.
+              </p>
+              <p className="text-sm text-muted-foreground mt-2">
+                14 Apr 2023 | By Rahul Kumar
+              </p>
+            </div>
+
+            <div className="max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                {/* Article Content */}
+                <div
+                  className={`transition-all duration-800 ${
+                    printweekSection.isVisible
+                      ? "animate-slide-in-left"
+                      : "opacity-0 -translate-x-8"
+                  }`}
+                >
+                  <Card className="hover:shadow-xl transition-all duration-500">
+                    <CardContent className="p-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
+                          <Award className="w-6 h-6 text-accent" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold">Mohamed Yousuf Sulaiman Sait</h3>
+                          <p className="text-sm text-muted-foreground">Syndicate Paper Converter</p>
+                        </div>
+                      </div>
+                      
+                      <blockquote className="border-l-4 border-accent pl-4 mb-6 italic text-muted-foreground">
+                        "The Canon ImagePress has the best-in-class front-back registration which has helped us offer quality products to our customers. And the machine is backed by excellent service support."
+                      </blockquote>
+
+                      <div className="space-y-4 text-muted-foreground">
+                        <p>
+                          Mohamed Yousuf Sulaiman Sait of Syndicate Paper Converter said the company has been using a Canon ImagePress C6010 for the last nine years and is satisfied with Canon's quality and its approach to service.
+                        </p>
+                        
+                        <p>
+                          In the digital printing business for the last 15 years in Chennai's Royapettah, Syndicate Paper Converter provides digital printing services to corporate print partners, offset customers and walk-in customers.
+                        </p>
+                        
+                        <p>
+                          Besides the new C9010VP and the existing C6010, the company also has a Xerox 5000.
+                        </p>
+                      </div>
+
+                      <div className="mt-6 p-4 bg-accent/5 rounded-lg">
+                        <h4 className="font-semibold text-sm mb-2 text-accent">Canon ImagePress C9010VP Features:</h4>
+                        <ul className="text-sm text-muted-foreground space-y-1">
+                          <li>• High-impact colour with 2400x2400-dpi print resolution</li>
+                          <li>• Production speeds up to 90 A4 impressions per minute</li>
+                          <li>• 450,000 impressions per month capacity</li>
+                          <li>• Media options up to 400-gsm including specialty media</li>
+                          <li>• Best-in-class front and back registration</li>
+                          <li>• Real-time colour calibration and adjustment</li>
+                        </ul>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2 mt-4">
+                        <Badge variant="secondary" className="text-xs">Syndicate Paper Converter</Badge>
+                        <Badge variant="secondary" className="text-xs">Canon</Badge>
+                        <Badge variant="secondary" className="text-xs">Digital Printing</Badge>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* PrintWeek Article Iframe */}
+                <div
+                  className={`transition-all duration-800 delay-200 ${
+                    printweekSection.isVisible
+                      ? "animate-slide-in-right"
+                      : "opacity-0 translate-x-8"
+                  }`}
+                >
+                  <Card className="hover:shadow-xl transition-all duration-500">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between mb-4">
+                        <h3 className="text-lg font-semibold">Read Full Article</h3>
+                        <a
+                          href="https://www.printweek.in/news/chennais-syndicate-paper-buys-canon--57447"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
+                        >
+                          <span className="text-sm">View on PrintWeek</span>
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      </div>
+                      
+                      <a
+                        href="https://www.printweek.in/news/chennais-syndicate-paper-buys-canon--57447"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block group"
+                      >
+                        <div className="relative aspect-video bg-muted rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300">
+                          <img
+                            src="https://cdni.haymarketmedia.in/utils/ImageResizer.ashx?n=https://img.haymarketmedia.in/printweek/88f69080-4a36-42a0-8fef-1b72f8bedc30_Untitled-1Syndicate.jpg&w=800&h=500&q=70&c=1"
+                            alt="Syndicate Paper Converter - Canon ImagePress Investment"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                            <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 rounded-full p-3">
+                              <ExternalLink className="w-6 h-6 text-primary" />
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+                      
+                      <div className="mt-4 p-3 bg-primary/5 rounded-lg">
+                        <p className="text-sm text-muted-foreground">
+                          <span className="font-medium text-primary">PrintWeek</span> is the leading trade publication for the printing industry, featuring the latest news, technology updates, and industry insights.
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+              
+              {/* Call to Action */}
+              <div className="text-center mt-12">
+                <div
+                  className={`transition-all duration-800 delay-400 ${
+                    printweekSection.isVisible
+                      ? "animate-fade-in-up"
+                      : "opacity-0 translate-y-8"
+                  }`}
+                >
+                  <p className="text-lg text-muted-foreground mb-6">
+                    Discover how our advanced Canon technology can elevate your printing needs
+                  </p>
+                  <Button
+                    asChild
+                    size="lg"
+                    className="bg-accent hover:bg-accent/90 text-black font-semibold"
+                  >
+                    <Link to="/contact">
+                      <MessageCircle className="mr-2 h-5 w-5" />
+                      Get Your Quote Today
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* FAQ Section */}
         <section
           ref={faqSection.elementRef}
-          className="py-16 lg:py-24 bg-secondary"
+          className="py-16 lg:py-24"
         >
           <div className="container mx-auto px-4">
             <div
